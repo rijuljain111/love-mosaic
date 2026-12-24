@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>200+ Languages Love Mosaic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="mosaicCanvas"></canvas>
+
+  <!-- Empty / Upload Prompt Overlay -->
+  <div class="drop-overlay" id="dropOverlay">
+    <div class="drop-card" id="dropCard">
+      <div class="heart-badge">♥</div>
+      <h1>200+ Languages Love Mosaic</h1>
+      <p>
+        Upload a full-body standing photo of a couple. Every pixel is rendered strictly out of
+        <strong>"I love you"</strong> in <strong>200+ real-world languages</strong>.
+      </p>
+      <button class="btn-upload-hero" id="heroUploadBtn" type="button">
+        Upload Couple Photo
+      </button>
+      <span class="drop-hint">or drag &amp; drop an image anywhere · 100% client-side</span>
+    </div>
+  </div>
+
+  <!-- Floating Glassmorphism Control Bar -->
+  <aside class="control-bar" id="controlBar">
+    <div class="bar-header">
+      <div class="bar-title">
+        <span class="dot"></span>
+        <span>Love Mosaic</span>
+      </div>
+      <span class="lang-count" id="langCount">200+ Languages</span>
+    </div>
+
+    <div class="bar-actions">
+      <input type="file" id="fileInput" accept="image/*" hidden />
+      <button class="btn-primary" id="uploadBtn" type="button">Upload Photo</button>
+      <button class="btn-secondary" id="downloadBtn" type="button" disabled>Download PNG</button>
+    </div>
+
+    <div class="sliders">
+      <label class="slider-row">
+        <div class="slider-label">
+          <span>Detail / Text Density</span>
+          <strong id="densityVal">200 cols</strong>
+        </div>
+        <input type="range" id="densitySlider" min="100" max="300" step="10" value="200" />
+      </label>
+
+      <label class="slider-row">
+        <div class="slider-label">
+          <span>Zoom Power</span>
+          <strong id="zoomVal">5.0x</strong>
+        </div>
+        <input type="range" id="zoomSlider" min="2" max="10" step="0.5" value="5" />
+      </label>
+
+      <label class="slider-row">
+        <div class="slider-label">
+          <span>Brightness Boost</span>
+          <strong id="brightnessVal">1.35x</strong>
+        </div>
+        <input type="range" id="brightnessSlider" min="1.0" max="2.0" step="0.05" value="1.35" />
+      </label>
+    </div>
+
+    <div class="mode-toggle-wrap">
+      <span class="mode-label">Zoom Mode</span>
+      <div class="mode-toggle" role="group" aria-label="Zoom mode">
+        <button class="mode-btn active" id="modeCameraBtn" type="button">Full Camera</button>
+        <button class="mode-btn" id="modeLensBtn" type="button">Magnifier Lens</button>
+      </div>
+    </div>
+
+    <button class="btn-cinema" id="reelBtn" type="button">
+      Reel Auto-Zoom <kbd>R</kbd>
+    </button>
+
+    <button class="btn-cinema" id="cinemaBtn" type="button" style="margin-top: 8px;">
+      Cinema / Record Mode <kbd>H</kbd>
+    </button>
+
+    <p class="shortcuts-hint">
+      Move mouse to zoom · <kbd>R</kbd> reel zoom · <kbd>Space</kbd> reset · <kbd>H</kbd> hide UI
+    </p>
+  </aside>
+
+  <!-- Subtle Cinema Mode Toast -->
+  <div class="toast hidden" id="toast">
+    Cinema Mode active — press <kbd>H</kbd> or <kbd>Esc</kbd> to bring the menu back
+  </div>
+
+  <!-- Rendering Indicator -->
+  <div class="render-pill hidden" id="renderPill">Rendering high-res mosaic…</div>
+
+  <script src="languages.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
